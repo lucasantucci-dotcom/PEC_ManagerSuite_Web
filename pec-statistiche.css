@@ -1,0 +1,6 @@
+#pec-statistiche{background:#101114;color:white;font:1rem/1.5 system-ui,sans-serif;text-align:center;padding:1rem}
+#pec-statistiche div{max-width:48rem;margin:auto}
+#pec-statistiche [hidden]{display:none!important}
+#pec-statistiche a{color:#ffa35c;text-decoration:underline}
+#pec-statistiche button{background:#ed7918;color:#101114;font:inherit;font-weight:650;border:0;border-radius:.5rem;padding:.65rem 1rem;margin:.25rem;cursor:pointer}
+#pec-statistiche :focus-visible{outline:3px solid white;outline-offset:3px}
