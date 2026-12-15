@@ -10,7 +10,7 @@ Accesso diretto allo script Cloud bloccato HTTP 403 nell'ambiente. Per tests/tra
 
 ## Condizioni prima della pubblicazione
 
-Controllare Settings → Account → Data region (EU), piano effettivo e termini del DPA art. 28. Conservare copia applicabile, verificare subresponsabili, log, backup e garanzie per trasferimenti. UE riguarda lo storage analytics, non necessariamente ogni trattamento. Aggiornare la sezione 10 con piano, durata effettiva e condizioni contrattuali prima del rilascio. Il backend open source usa IP e user agent per la sessione. Non dimostra le politiche dei log Cloud. La lista positiva riguarda le richieste statistiche, non la richiesta originale al server GitHub Pages. Mai inserire dati personali negli URL delle campagne.
+Regione UE (Francoforte) e piano Hobby confermati dal titolare. Verifica del DPA e dei trasferimenti riferita da Yuma. Conservare copia applicabile, verificare subresponsabili, log, backup e garanzie per trasferimenti. UE riguarda lo storage analytics, non necessariamente ogni trattamento. Sezione 10 aggiornata per Hobby e conservazione di 6 mesi. Il backend open source usa IP e user agent per la sessione. Non dimostra le politiche dei log Cloud. La lista positiva riguarda le richieste statistiche, non la richiesta originale al server GitHub Pages. Mai inserire dati personali negli URL delle campagne.
 https://umami.is/docs/cloud/faq
 https://umami.is/dpa
 https://umami.is/subprocessors
