@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         assert len(calls)==int(expected), (path,calls)
         assert p.locator('#pec-statistiche').count()==1
         if expected:
-            assert p.evaluate('events')==[{'url':'/'+path,'referrer':''}]
+            assert p.evaluate('events')==[dict(website='3cbe0533-ca6d-44cf-9336-04e1e101cb63',hostname='www.pecmanagersuite.it',url='/'+urlsplit(path).path,referrer='')]
     def click(label):
         p.get_by_role('button',name=label,exact=True).click()
     pages=['','index.html','guida.html','manuale.html','screenshot.html','privacy.html']
@@ -45,8 +45,8 @@ with sync_playwright() as pw:
     p.wait_for_function('window.events?.length===1')
     assert p.locator('script[data-auto-track=false]').get_attribute('data-website-id')=='3cbe0533-ca6d-44cf-9336-04e1e101cb63'
     for path in pages: visit(path,path!='privacy.html')
-    visit('?q=segreto')
-    visit('#segreto')
+    visit('?q=segreto',True)
+    visit('#segreto',True)
     visit('', True)
     p.fill('#beta-password','test-sintetico')
     p.click('#beta-password')
@@ -56,12 +56,12 @@ with sync_playwright() as pw:
     }""")
     events=p.evaluate('events.slice(1)')
     names={x['name'] for x in events}
-    assert names=={'apri-guida','apri-schermate','apri-manuale','manuale-pdf','video-presentazione','video-breve'},names
-    assert all(x==dict(name=x['name'],url='/',referrer='') for x in events)
+    assert names=={'apri-guida','apri-schermate','apri-manuale','manuale-pdf','video-presentazione','video-breve','richiesta-beta'},names
+    assert all(x['url']=='/' and not x['referrer'] for x in events)
     click('Preferenze statistiche')
-    with p.expect_navigation(): click('Rifiuta')
+    click('Rifiuta')
     visit()
-    p.evaluate("localStorage.setItem('pec-statistiche-v1', JSON.stringify({valore:true,fino:1}))")
+    p.evaluate("localStorage.setItem('pec-statistiche-v2', JSON.stringify({valore:true,fino:1}))")
     visit()
     assert p.get_by_role('button',name='Accetta').is_visible()
     p.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{value:true})")
@@ -72,4 +72,4 @@ with sync_playwright() as pw:
     p.set_viewport_size({'width':1440,'height':900})
     for path in pages: visit(path)
     browser.close()
-    print('OK: pagine, PDF, consenso, rifiuto, revoca, scadenza, GPC, URL, 6 eventi')
+    print('OK: pagine, PDF, consenso, rifiuto, revoca, scadenza, GPC, URL, 7 eventi')
