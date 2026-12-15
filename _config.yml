@@ -1,0 +1,3 @@
+exclude:
+  - tests
+  - QUALIFICA_UMAMI.md
